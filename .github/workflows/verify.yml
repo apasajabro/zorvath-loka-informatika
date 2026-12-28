@@ -1,0 +1,33 @@
+name: Build and verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Check generated pages and privacy links
+        shell: bash
+        run: |
+          test -s dist/index.html
+          test -s dist/company/index.html
+          test -s dist/contact/index.html
+          test -s dist/privacy-policy/index.html
+          test -s dist/privacy-center/index.html
+          grep -q 'href="/privacy-center/"' dist/index.html
+          grep -q 'href="/privacy-policy/"' dist/privacy-center/index.html
+          grep -q 'content="noindex"' dist/index.html
