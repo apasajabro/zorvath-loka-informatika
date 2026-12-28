@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../lib/site-path';
 import config from '../data/site.json';
 import '@fontsource-variable/dm-sans';
 import '@fontsource/instrument-serif';
@@ -6,7 +7,8 @@ import '../styles/site.css';
 interface Props { title: string; description?: string }
 const { title, description = config.description } = Astro.props;
 const active = Astro.url.pathname;
-const links = config.navigation;
+const links = config.navigation.map(({ label, href }) => ({ label, href: sitePath(`/${href.slice(1)}`) }));
+const isPreview = !Astro.site || import.meta.env.SITE_PREVIEW === 'true';
 ---
 <!doctype html>
 <html lang="en">
@@ -15,13 +17,14 @@ const links = config.navigation;
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title} | {config.name}</title>
   <meta name="description" content={description} />
-  {Astro.site ? <link rel="canonical" href={new URL(active, Astro.site)} /> : <meta name="robots" content="noindex" />}
+  {Astro.site ? <link rel="canonical" href={new URL(active, Astro.site)} /> : null}
+  {isPreview && <meta name="robots" content="noindex" />}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="shell">
   <header class="header">
-    <a class="brand" href="/" aria-current={active === '/' ? 'page' : undefined}>{config.name}</a>
+    <a class="brand" href={sitePath('/')} aria-current={active === sitePath('/') ? 'page' : undefined}>{config.name}</a>
     <nav class="desktop-nav" aria-label="Main navigation">
       {links.map(({label,href})=><a href={href} aria-current={active === href ? 'page' : undefined}>{label}</a>)}
     </nav>
@@ -34,10 +37,10 @@ const links = config.navigation;
   </header>
   <main id="main"><slot /></main>
   <footer>
-    <a href="/" class="footer-brand">{config.name}</a>
+    <a href={sitePath('/')} class="footer-brand">{config.name}</a>
     <nav aria-label="Privacy">
-      <a href="/privacy-policy/">Website Privacy Policy</a>
-      <a href="/privacy-center/">Privacy Policy Center</a>
+      <a href={sitePath('/privacy-policy/')}>Website Privacy Policy</a>
+      <a href={sitePath('/privacy-center/')}>Privacy Policy Center</a>
     </nav>
   </footer>
 </div>

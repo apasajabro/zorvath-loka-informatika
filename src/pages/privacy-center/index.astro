@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../../lib/site-path';
 import Site from '../../layouts/Site.astro';
 import { policies } from '../../data/policies';
 ---
@@ -6,10 +7,10 @@ import { policies } from '../../data/policies';
   <section class="article">
     <h1>Privacy Policy Center</h1>
     <h2>Website</h2>
-    <ul class="directory"><li><a href="/privacy-policy/">Website Privacy Policy</a></li></ul>
+    <ul class="directory"><li><a href={sitePath('/privacy-policy/')}>Website Privacy Policy</a></li></ul>
     <h2>Apps and games</h2>
     {policies.length ? <ul class="directory">{policies.map(({slug, appName, description}) =>
-      <li><a href={`/privacy-center/${slug}/`}>{appName} Privacy Policy</a><p>{description}</p></li>
+      <li><a href={sitePath(`/privacy-center/${slug}/`)}>{appName} Privacy Policy</a><p>{description}</p></li>
     )}</ul> : <p>App and game policies will appear here when published.</p>}
   </section>
 </Site>

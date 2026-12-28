@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../../lib/site-path';
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import Site from '../../layouts/Site.astro';
 import { policies } from '../../data/policies';
@@ -12,6 +13,6 @@ const title = appName + ' Privacy Policy';
     <h1>{title}</h1>
     <p>Effective <time datetime={effectiveDate}>{effectiveDate}</time></p>
     <Content />
-    <p><a href="/privacy-center/">All privacy policies</a></p>
+    <p><a href={sitePath('/privacy-center/')}>All privacy policies</a></p>
   </article>
 </Site>

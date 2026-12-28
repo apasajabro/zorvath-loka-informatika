@@ -1,7 +1,8 @@
 ---
+import { sitePath } from '../lib/site-path';
 import Site from '../layouts/Site.astro';
 
 ---
 <Site title="Android game publishing">
-<article class="article"><h1>Android game publishing</h1><p class="lead">Review player onboarding, prepare Android game builds and store assets, and coordinate updates.</p><h2>Release preparation</h2><p>Review build readiness, device compatibility and the materials players will see on the store page.</p><a class="button" href="/contact/">Discuss a game release</a></article>
+<article class="article"><h1>Android game publishing</h1><p class="lead">Review player onboarding, prepare Android game builds and store assets, and coordinate updates.</p><h2>Release preparation</h2><p>Review build readiness, device compatibility and the materials players will see on the store page.</p><a class="button" href={sitePath('/contact/')}>Discuss a game release</a></article>
 </Site>

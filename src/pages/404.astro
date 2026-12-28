@@ -1,7 +1,8 @@
 ---
+import { sitePath } from '../lib/site-path';
 import Site from '../layouts/Site.astro';
 
 ---
 <Site title="Page not found">
-<article class="article"><h1>Page not found</h1><p><a href="/">Return home</a></p></article>
+<article class="article"><h1>Page not found</h1><p><a href={sitePath('/')}>Return home</a></p></article>
 </Site>
