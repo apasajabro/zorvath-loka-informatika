@@ -1,0 +1,17 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import Site from '../../layouts/Site.astro';
+import { policies } from '../../data/policies';
+export const getStaticPaths = (() => policies.map(policy => ({ params: { slug:policy.slug }, props:{ policy } }))) satisfies GetStaticPaths;
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { appName, description, effectiveDate, Content } = Astro.props.policy;
+const title = appName + ' Privacy Policy';
+---
+<Site {title} {description}>
+  <article class="article">
+    <h1>{title}</h1>
+    <p>Effective <time datetime={effectiveDate}>{effectiveDate}</time></p>
+    <Content />
+    <p><a href="/privacy-center/">All privacy policies</a></p>
+  </article>
+</Site>

@@ -1,0 +1,24 @@
+{
+  "name": "Zorvath Loka Informatika",
+  "theme": "zorvath",
+  "menu": "Index",
+  "description": "Custom Android applications and mobile game publishing, with attention to how people learn and use each product.",
+  "navigation": [
+    {
+      "label": "Android Applications",
+      "href": "/applications/"
+    },
+    {
+      "label": "Game Publishing",
+      "href": "/publishing/"
+    },
+    {
+      "label": "Company",
+      "href": "/company/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/"
+    }
+  ]
+}

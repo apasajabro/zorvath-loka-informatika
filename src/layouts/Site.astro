@@ -1,0 +1,54 @@
+---
+import config from '../data/site.json';
+import '@fontsource-variable/dm-sans';
+import '@fontsource/instrument-serif';
+import '../styles/site.css';
+interface Props { title: string; description?: string }
+const { title, description = config.description } = Astro.props;
+const active = Astro.url.pathname;
+const links = config.navigation;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title} | {config.name}</title>
+  <meta name="description" content={description} />
+  {Astro.site ? <link rel="canonical" href={new URL(active, Astro.site)} /> : <meta name="robots" content="noindex" />}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <header class="header">
+    <a class="brand" href="/" aria-current={active === '/' ? 'page' : undefined}>{config.name}</a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      {links.map(({label,href})=><a href={href} aria-current={active === href ? 'page' : undefined}>{label}</a>)}
+    </nav>
+    {config.theme !== 'nuvex' && <details class="mobile-nav">
+      <summary>{config.menu}</summary>
+      <nav aria-label="Mobile navigation">
+        {links.map(({label,href})=><a href={href} aria-current={active === href ? 'page' : undefined}>{label}</a>)}
+      </nav>
+    </details>}
+  </header>
+  <main id="main"><slot /></main>
+  <footer>
+    <a href="/" class="footer-brand">{config.name}</a>
+    <nav aria-label="Privacy">
+      <a href="/privacy-policy/">Website Privacy Policy</a>
+      <a href="/privacy-center/">Privacy Policy Center</a>
+    </nav>
+  </footer>
+</div>
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav');
+  menu?.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  });
+</script>
+</body>
+</html>
